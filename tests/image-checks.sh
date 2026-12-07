@@ -8,7 +8,8 @@ KVER=$(ls /usr/lib/modules | head -1)
 KARGS=/usr/lib/bootc/kargs.d/10-nas.toml
 
 section "Base"
-check "Fedora 44" grep -q 'VERSION_ID=44' /etc/os-release
+# La versione segue uCore stable (44 -> 45 a novembre 2026): si controlla solo che sia Fedora 44 o più nuova
+check "Fedora 44 o successiva" bash -c '. /etc/os-release && [[ $ID == fedora && $VERSION_ID -ge 44 ]]'
 check "docker presente" bash -c 'rpm -q moby-engine || rpm -q docker-ce'
 check "timer bootc update spento" ! systemctl is-enabled bootc-fetch-apply-updates.timer
 check "timer rpm-ostree automatico spento" ! systemctl is-enabled rpm-ostreed-automatic.timer
