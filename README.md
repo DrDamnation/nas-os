@@ -1,6 +1,6 @@
 # nas-os
 
-Immagine bootc per un Asustor AS6702T (Lockerstor 2 Gen2) al posto di ADM: Fedora CoreOS 44
+Immagine bootc per un Asustor AS6702T (Lockerstor 2 Gen2) al posto di ADM: Fedora CoreOS (44, ora 45: segue uCore stable)
 (base Universal Blue `ucore:stable`) con Docker, Cockpit + moduli 45Drives, Samba, NFS, Tailscale
 e il driver piattaforma Asustor (LED, ventola, sensori).
 
