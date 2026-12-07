@@ -122,6 +122,12 @@ build $target_image=image_name $tag=default_tag:
     LABELS+=("--label" "org.opencontainers.image.title={{ image_name }}")
     LABELS+=("--label" "org.opencontainers.image.vendor={{ repo_organization }}")
 
+    # Versione di Fedora di uCore stable, per prendere da akmods i kernel-devel giusti
+    podman pull ghcr.io/ublue-os/ucore:stable
+    FEDORA_MAJOR=$(podman image inspect --format '{{ "{{" }}index .Labels "org.opencontainers.image.version"{{ "}}" }}' ghcr.io/ublue-os/ucore:stable | cut -d. -f1)
+    [[ $FEDORA_MAJOR =~ ^[0-9]+$ ]] || { echo "ERRORE: versione Fedora di uCore non letta: '${FEDORA_MAJOR}'" >&2; exit 1; }
+    BUILD_ARGS+=("--build-arg" "FEDORA_MAJOR=${FEDORA_MAJOR}")
+
     # This actually builds the image!
     PODMAN_BUILD_ARGS=("${BUILD_ARGS[@]}" "${LABELS[@]}" --pull=newer --tag "${target_image}:${tag}" --file Containerfile)
 
